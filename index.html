@@ -1,0 +1,6 @@
+<!doctype html><html lang="es"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>La máquina del tiempo</title><style>body{background:#071225;color:#ffdfa3;font:22px Georgia;text-align:center;padding:35vh 6vw}</style><main>✦<p id="msg">Preparando el viaje…</p></main><script>
+(async()=>{let secret=location.hash.slice(1);if(!secret){msg.textContent='Acerca el móvil a la tarjeta para abrir el viaje.';return}
+try{let k=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',new TextEncoder().encode(secret)),'AES-GCM',false,['decrypt'])
+let r=await fetch('./album.bin',{cache:'no-store'});if(!r.ok)throw Error()
+let b=await r.arrayBuffer(),h=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12));document.open();document.write(new TextDecoder().decode(h));document.close()}catch{msg.textContent='No se ha podido abrir el álbum. Comprueba el enlace y la conexión.'}})()
+</script></html>
